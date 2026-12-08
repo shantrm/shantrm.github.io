@@ -24,6 +24,9 @@ body.home > .home-nav {
   inset: 0;
   overflow: clip;
   pointer-events: none;
+  /* own stacking context pinned behind content, so no drawing (whatever its
+     own z-index) can ever render in front of the text on any page */
+  z-index: 0;
 }
 
 .personal-drawings {
