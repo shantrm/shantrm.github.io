@@ -273,6 +273,42 @@ body.home { flex-direction: column; }
 }
 .section .note a { color: var(--crayon-blue); }
 
+/* University of Michigan: navy block with maize text */
+.umich {
+  background: #00274c;
+  color: #ffcb05;
+  padding: 1px 8px;
+  border-radius: 2px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.umich:hover { color: #ffcb05; filter: brightness(1.18); }
+
+/* About section: text on the left, photo pinned to the top-right */
+.about-section { position: relative; }
+.about-text { max-width: 58%; }
+.about-photo {
+  position: absolute;
+  top: var(--line);
+  right: 0;
+  width: min(360px, 38%);
+  height: auto;
+  border: 3px dashed rgba(43, 43, 43, 0.25);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.35);
+  transform: rotate(1.8deg);
+}
+[data-paper-theme="dark"] .about-photo { border-color: rgb(242 238 229 / 35%); }
+@media (max-width: 600px) {
+  .about-text { max-width: none; }
+  .about-photo {
+    position: static;
+    width: 100%;
+    margin-top: var(--line);
+    transform: none;
+  }
+}
+
 /* Landscape photo frames. */
 .photo-slots {
   display: grid;
