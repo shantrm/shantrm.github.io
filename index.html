@@ -1,152 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shant Manoukian</title>
-    <link rel="icon" type="image/png" href="icon.png">
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-    <style>
-        .snake-highlight {
-            font-weight: bold;
-            background-color: black;
-            color: #fff700;
-            /* Same yellow as the snake */
-            padding: 2px 4px;
-            border-radius: 3px;
-        }
-
-        .michigan-highlight {
-            background-color: #00274C;
-            /* Michigan Blue */
-            color: #FFCB05;
-            /* Maize */
-            padding: 2px 4px;
-            border-radius: 3px;
-        }
-
-        .lightbox {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        .lightbox img {
-            max-width: 90%;
-            max-height: 90%;
-            object-fit: contain;
-        }
-
-        /* Special colors for photo portfolio and snake game */
-        .links-section a.photo-portfolio {
-            color: #f388a7;
-        }
-
-        .links-section a.snake-game {
-            color: #fff700;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shant Manoukian</title>
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="decor.css">
 </head>
-
-<body>
-    <div class="container">
-        <h1>Shant Manoukian</h1>
-
-        <div class="subtitle">
-            Computer Engineering student at the <span class="michigan-highlight">University of Michigan</span>
-        </div>
-
-        <div class="contact-line social-links-line">
-            <a href="https://github.com/shantrm" target="_blank">github</a> |
-            <a href="https://linkedin.com/in/shantrmanoukian" target="_blank">linkedin</a>
-        </div>
-
-        <div class="contact-line contact-info-line">
-            <a href="mailto:shantrm@umich.edu">shantrm@umich.edu</a>
-            <a href="tel:+12485338644">248-533-8644</a><br>
-            <a href="https://www.google.com/maps/place/Ann+Arbor+MI" target="_blank">Ann Arbor, MI</a>
-        </div>
-
-        <div class="links-section">
-            <a href="resume.pdf" target="_blank">resume</a>
-            <a href="projects.html">projects</a>
-            <a href="work.html">work</a>
-            <a href="personal.html">personal</a>
-            <div style="display: flex; align-items: center; width: 100%; max-width: 400px; margin: 0 auto;">
-                <div style="flex: 1; display: flex; justify-content: center;">
-                    <a href="https://shantrm.me/photo-portfolio/" target="_blank" class="photo-portfolio">photo
-                        portfolio</a>
-                </div>
-                <div style="flex: 0 0 auto; display: flex; justify-content: center; width: 20px;">
-                    <span style="color: white;">|</span>
-                </div>
-                <div style="flex: 1; display: flex; justify-content: center;">
-                    <a href="snake.html" class="snake-game">snake game</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="me-section">
-            <img src="me.jpeg" alt="Me" class="me-image" onclick="openLightbox(this)" style="cursor: pointer;">
-            <p class="me-caption" onclick="playMeSound(event)" style="cursor: pointer;">me :)</p>
-        </div>
-    </div>
-
-    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-        function playSound(soundFile) {
-            const audio = new Audio(soundFile);
-            audio.volume = 0.5;
-            audio.play().catch(err => console.log('Audio play failed:', err));
-        }
-
-        function playMeSound(event) {
-            // Play sound
-            playSound('me-sound.mp3');
-
-            // Get the position of the clicked element
-            const rect = event.target.getBoundingClientRect();
-            const x = (rect.left + rect.width / 2) / window.innerWidth;
-            const y = (rect.top + rect.height / 2) / window.innerHeight;
-
-            // Shoot confetti from the text position
-            confetti({
-                particleCount: 50,
-                spread: 70,
-                origin: { x: x, y: y },
-                colors: ['#FFCB05', '#00274C', '#FF0000',]
-            });
-        }
-
-        function openLightbox(imgElement) {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightbox-img');
-            lightboxImg.src = imgElement.src;
-            lightbox.style.display = 'flex';
-        }
-
-        function closeLightbox() {
-            document.getElementById('lightbox').style.display = 'none';
-        }
-
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                closeLightbox();
-            }
-        });
-    </script>
+<body class="home">
+  <img class="sun" src="drawings/garden/sun.png" alt="" aria-hidden="true">
+  <img class="home-moon" src="drawings/space/12.png" alt="" aria-hidden="true">
+  <div class="sky" aria-hidden="true">
+    <img class="cloud" src="drawings/garden/cloud-1.png" alt="" style="--cloud-x: 6vw; top: 12%; height: 37%; opacity: 0.9">
+    <img class="cloud flip" src="drawings/garden/cloud-2.png" alt="" style="--cloud-x: 25vw; top: 45%; height: 33%; opacity: 0.84">
+    <img class="cloud" src="drawings/garden/cloud-2.png" alt="" style="--cloud-x: 45vw; top: 8%; height: 43%; opacity: 0.95">
+    <img class="cloud flip" src="drawings/garden/cloud-1.png" alt="" style="--cloud-x: 65vw; top: 40%; height: 35%; opacity: 0.87">
+    <img class="cloud" src="drawings/garden/cloud-2.png" alt="" style="--cloud-x: 84vw; top: 16%; height: 38%; opacity: 0.92">
+    <img class="plane" src="drawings/city/06.png" alt="">
+  </div>
+  <h1 class="name" aria-label="Shant Manoukian">
+    <span class="word" aria-hidden="true">
+      <img src="letters/red/S.png" alt="">
+      <img src="letters/yellow/H.png" alt="">
+      <img src="letters/blue/A.png" alt="">
+      <img src="letters/red/N.png" alt="">
+      <img src="letters/yellow/T.png" alt="">
+    </span>
+    <span class="word" aria-hidden="true">
+      <img src="letters/blue/M.png" alt="">
+      <img src="letters/red/A.png" alt="">
+      <img src="letters/yellow/N.png" alt="">
+      <img src="letters/blue/O.png" alt="">
+      <img src="letters/red/U.png" alt="">
+      <img src="letters/yellow/K.png" alt="">
+      <img src="letters/blue/I.png" alt="">
+      <img src="letters/red/A.png" alt="">
+      <img src="letters/yellow/N.png" alt="">
+    </span>
+  </h1>
+  <nav class="home-nav">
+    <a class="to-projects" href="projects-paper.html">projects</a>
+    <a class="to-work" href="work-paper.html">work</a>
+    <a class="to-personal" href="personal-paper.html">personal</a>
+    <a class="to-resume" href="Shant_Manoukian_resume_1.pdf" target="_blank">resume</a>
+  </nav>
+  <script src="decor.js"></script>
 </body>
-
 </html>

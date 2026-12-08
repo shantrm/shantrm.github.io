@@ -1,0 +1,393 @@
+/* Paper page — crayon-drawing redesign */
+@font-face {
+  font-family: "EraserDust";
+  src: url("fonts/EraserDust.woff") format("woff"),
+       url("fonts/EraserDust.ttf") format("truetype");
+  font-display: swap;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Ruled-line rhythm: the paper's lines sit every 52px, starting 26px from
+   the top of the page. Every text row is one 52px line; text is nudged up
+   by 0.39em so its baseline lands on the printed rule. */
+:root {
+  --line: 52px;
+  --ink: #2b2b2b;
+  --ink-soft: #5a5a5a;
+  --crayon-red: #d8434b;
+  --crayon-blue: #3f73d8;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #fff;
+  /* seamless tile: repeats in both directions and scrolls with the page.
+     1833.33 x 1092 makes the rules exactly 52px apart. */
+  background-image: url("textures/paper-tile.jpg");
+  background-blend-mode: multiply;
+  background-size: 1833.33px 1092px;
+  background-repeat: repeat;
+  background-position: top center;
+  color: var(--ink);
+  font-family: "EraserDust", "Comic Sans MS", cursive;
+}
+
+:root[data-paper-theme="dark"] {
+  --ink: #f2eee5;
+  --ink-soft: #d3ccc1;
+  --crayon-red: #ff8e94;
+  --crayon-blue: #a3c3ff;
+  --crayon-amber: #f4c66b;
+  --crayon-purple: #d8b2ff;
+}
+
+[data-paper-theme="dark"] body {
+  background-color: #30343e;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper-theme-transition body {
+    transition: background-color 700ms ease, color 700ms ease;
+  }
+  .paper-theme-transition :where(.paper-theme-toggle, .page-nav a, .page-nav .here,
+    .home-nav a, .section h2, .entry .date, .entry .where, .entry-head h3 a,
+    .section .note, .section .note a, .page-link a) {
+    transition: color 700ms ease, transform 150ms ease;
+  }
+}
+
+.paper-theme-toggle {
+  position: fixed;
+  z-index: 1100;
+  top: 10px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.paper-theme-toggle::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: auto;
+  border-radius: 50%;
+  box-shadow: inset -7px -3px currentColor;
+  transform: rotate(-25deg);
+}
+
+.paper-theme-toggle:hover { border-color: currentColor; }
+.paper-theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+body.home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4vw;
+  padding: 6vw;
+}
+
+.word {
+  display: flex;
+  align-items: flex-end;
+}
+
+.word img {
+  height: clamp(56px, 9vw, 150px);
+  width: auto;
+  margin: 0 -0.35vw;
+  animation: boil 0.6s steps(1) infinite;
+}
+
+/* hand-drawn "boil": each letter hops between slight poses */
+@keyframes boil {
+  0%   { transform: rotate(-2deg) translateY(0); }
+  33%  { transform: rotate(1.5deg) translateY(-2px); }
+  66%  { transform: rotate(-0.5deg) translateY(1px); }
+}
+
+.word img:nth-child(2n) { animation-delay: -0.2s; }
+.word img:nth-child(3n) { animation-delay: -0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .word img { animation: none; }
+}
+
+/* ---------- Ruled pages (work, projects, personal) ---------- */
+.sheet {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 40px calc(var(--line) * 2);
+}
+
+body[data-decor="work"] .sheet {
+  padding-bottom: calc(var(--line) * 4);
+}
+
+body[data-decor="personal"] .sheet {
+  padding-bottom: var(--line);
+}
+
+/* every text row is exactly one ruled line tall */
+.on-line {
+  line-height: var(--line);
+  position: relative;
+  top: -0.39em;
+}
+
+.page-nav {
+  height: calc(var(--line) * 2);
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  font-size: 24px;
+}
+.page-nav a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.page-nav a:hover { color: var(--crayon-blue); }
+.page-nav .here { color: var(--crayon-red); }
+
+/* drawn-letter page title: 3 lines tall, letters standing on a rule */
+.page-title {
+  height: calc(var(--line) * 3);
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 20px;
+  margin-bottom: var(--line);
+}
+.page-title img {
+  /* full size on desktop; on narrow screens shrink so the whole word fits */
+  height: min(104px, calc((100vw - 48px) / var(--letters, 8) / 1.1));
+  width: auto;
+  margin-right: -4px;
+  animation: boil 0.6s steps(1) infinite;
+}
+.page-title img:nth-child(2n) { animation-delay: -0.2s; }
+.page-title img:nth-child(3n) { animation-delay: -0.4s; }
+
+.section + .section { margin-top: calc(var(--line) * 2); }
+
+.section h2 {
+  font-size: 40px;
+  font-weight: normal;
+  color: var(--crayon-red);
+}
+
+.entry { margin-top: var(--line); }
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 24px;
+}
+.entry-head h3 {
+  font-size: 30px;
+  font-weight: normal;
+}
+.entry-head .date {
+  font-size: 22px;
+  color: var(--ink-soft);
+}
+
+.entry .where {
+  font-size: 22px;
+  color: var(--crayon-blue);
+}
+
+.entry ul { list-style: none; }
+.entry li {
+  font-size: 22px;
+  padding-left: 30px;
+}
+.entry li::before {
+  content: "~";
+  position: absolute;
+  left: 4px;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-title img { animation: none; }
+}
+
+/* ---------- Home links ---------- */
+body.home { flex-direction: column; }
+
+.home-nav {
+  display: flex;
+  gap: 56px;
+  margin-top: -2vw;
+  font-size: 40px;
+}
+.home-nav a {
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+.home-nav a:hover { transform: rotate(-4deg) scale(1.08); }
+.home-nav .to-projects { color: var(--crayon-amber); }
+.home-nav .to-work     { color: var(--crayon-red); }
+.home-nav .to-personal { color: var(--crayon-blue); }
+.home-nav .to-resume   { color: var(--crayon-purple); }
+
+:root { --crayon-amber: #d1901a; --crayon-purple: #8a4fc4; }
+
+/* ---------- Projects ---------- */
+.entry-head h3 a {
+  color: var(--crayon-blue);
+  font-size: 22px;
+  line-height: 1;   /* keep the row exactly one ruled line tall */
+  margin-left: 10px;
+}
+
+/* ---------- Personal ---------- */
+.sound-icon {
+  height: 26px;
+  width: auto;
+  vertical-align: middle;
+  margin-left: 6px;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.sound-icon:hover { transform: rotate(-12deg) scale(1.2); }
+
+.section .note {
+  font-size: 22px;
+  color: var(--ink-soft);
+}
+.section .note a { color: var(--crayon-blue); }
+
+/* Landscape photo frames. */
+.photo-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--line) 32px;
+  margin-top: var(--line);
+}
+.photo-slot {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 3px dashed rgba(43, 43, 43, 0.25);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.photo-slot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+[data-paper-theme="dark"] .photo-slot {
+  border-color: rgb(242 238 229 / 35%);
+  background: rgb(242 238 229 / 8%);
+}
+.photo-slot:nth-child(odd)  { --photo-angle: -1.5deg; --photo-hover-angle: -3deg; }
+.photo-slot:nth-child(even) { --photo-angle: 1.2deg; --photo-hover-angle: 2.7deg; }
+.photo-slot { transform: rotate(var(--photo-angle)); }
+.photo-slot:focus-visible { outline: 2px solid var(--crayon-blue); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-slot { transition: transform 180ms ease-out, box-shadow 180ms ease-out; }
+  .paper-theme-transition .photo-slot {
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out,
+      background-color 700ms ease, border-color 700ms ease;
+  }
+  .photo-slot:focus-visible {
+    transform: translateY(-6px) rotate(var(--photo-hover-angle));
+    box-shadow: 0 8px 16px rgb(0 0 0 / 20%);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo-slot:hover {
+    transform: translateY(-6px) rotate(var(--photo-hover-angle));
+    box-shadow: 0 8px 16px rgb(0 0 0 / 20%);
+  }
+}
+
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 1440px);
+  height: 88dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: transparent;
+}
+.photo-viewer::backdrop { background: rgb(12 14 19 / 88%); }
+.photo-viewer img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.photo-viewer form { position: absolute; top: 0; right: 0; }
+.photo-viewer button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 50%;
+  background: #252832;
+  color: #fff;
+  font: 30px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.photo-viewer button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* single-line link under a title or heading (resume, snake game) */
+.page-link {
+  font-size: 26px;
+  margin-bottom: var(--line);
+}
+.page-link a {
+  color: var(--crayon-blue);
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+}
+.page-link a:hover { color: var(--crayon-red); }
+.section .page-link { margin-bottom: 0; }
+
+/* ---------- Phones: ruled pages ----------
+   Everything scales down together: the paper's rules move to 36px apart
+   (same texture, drawn smaller) and the text shrinks to sit on them. */
+@media (max-width: 600px) {
+  :root { --line: 36px; }
+  body { background-size: 1269.23px 756px; }   /* 36/52 of the desktop tile */
+
+  .sheet { padding-left: 18px; padding-right: 18px; }
+  .page-nav { gap: 16px; font-size: 16px; }
+  .section h2 { font-size: 24px; }
+  .page-link { font-size: 16px; }
+
+  /* job / project name and date share one line where they fit */
+  .entry-head { column-gap: 10px; }
+  .entry-head h3 { font-size: 17px; }
+  .entry-head h3 a { font-size: 13px; margin-left: 6px; }
+  .entry-head .date { font-size: 12px; margin-left: auto; }
+  .entry .where { font-size: 14px; }
+  .entry li { font-size: 14px; padding-left: 18px; }
+  .entry li::before { left: 2px; }
+
+  /* titles: 3 rules tall; long ones split over two rows (PRO / JECTS) */
+  .page-title { flex-wrap: wrap; align-content: flex-end; padding-bottom: 12px; }
+  .page-title img { height: min(60px, calc((100vw - 40px) / var(--letters, 8) / 1.1)); }
+  .page-title .title-break { display: block; flex-basis: 100%; height: 0; }
+  .page-title[style*="--letters-phone"] img {
+    height: min(46px, calc((100vw - 40px) / var(--letters-phone) / 1.1));
+  }
+  .photo-slots { gap: var(--line) 16px; }
+}
+.title-break { display: none; }
