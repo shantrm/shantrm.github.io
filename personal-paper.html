@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shant Manoukian - Personal</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="decor.css">
+</head>
+<body data-decor="personal">
+  <main class="sheet">
+    <nav class="page-nav">
+      <a class="on-line" href="./">home</a>
+      <a class="on-line" href="projects-paper.html">projects</a>
+      <a class="on-line" href="work-paper.html">work</a>
+      <span class="on-line here">personal</span>
+    </nav>
+
+    <h1 class="page-title" aria-label="Personal" style="--letters: 8">
+      <img src="letters/blue/P.png" alt="">
+      <img src="letters/blue/E.png" alt="">
+      <img src="letters/blue/R.png" alt="">
+      <img src="letters/blue/S.png" alt="">
+      <img src="letters/blue/O.png" alt="">
+      <img src="letters/blue/N.png" alt="">
+      <img src="letters/blue/A.png" alt="">
+      <img src="letters/blue/L.png" alt="">
+    </h1>
+
+    <section class="section">
+      <h2 class="on-line">Interests &amp; Hobbies</h2>
+      <article class="entry">
+        <ul>
+          <li class="on-line">Thrifting - Big fan of vintage clothing!</li>
+          <li class="on-line">Souls Games + Sekiro <img class="sound-icon" src="sun-icon.png" alt="Play sun sound" onclick="playSound('sun-sound.mp3')"></li>
+          <li class="on-line">3DS Homebrew and Retro Games - New Leaf and Tomodachi Life <img class="sound-icon" src="leaf-icon.png" alt="Play leaf sound" onclick="playSound('leaf-sound.mp3')"></li>
+          <li class="on-line">Photography - Always trying to wrangle my camera into taking good photos (Panasonic DMC-FX3)</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="on-line">Games</h2>
+      <p class="on-line page-link"><a href="snake.html">play my snake game &rarr;</a></p>
+    </section>
+
+    <section class="section">
+      <h2 class="on-line">Photo Gallery</h2>
+      <p class="on-line note">A collection of my favorite photographs - <a href="https://shantrm.github.io/photo-portfolio/" target="_blank">view portfolio :)</a></p>
+      <div class="photo-slots">
+        <a class="photo-slot" href="photos/gallery-flowering-tree.jpg"><img src="photos/gallery-flowering-tree-thumb.webp" alt="Sunlight through pink blossoms and tree branches" loading="lazy" decoding="async"></a>
+        <a class="photo-slot" href="photos/gallery-seabirds.jpg"><img src="photos/gallery-seabirds-thumb.webp" alt="Seabirds gathered on a rocky ledge above the ocean" loading="lazy" decoding="async"></a>
+        <a class="photo-slot" href="photos/gallery-concert.jpg"><img src="photos/gallery-concert-thumb.webp" alt="Performer silhouetted against flames onstage" loading="lazy" decoding="async"></a>
+        <a class="photo-slot" href="photos/gallery-michigan-football.jpg"><img src="photos/gallery-michigan-football-thumb.webp" alt="Michigan football game in a packed stadium" loading="lazy" decoding="async"></a>
+        <a class="photo-slot" href="photos/gallery-coastal-sunset.jpg"><img src="photos/gallery-coastal-sunset-thumb.webp" alt="Palm trees silhouetted against a sunset over the ocean" loading="lazy" decoding="async"></a>
+        <a class="photo-slot" href="photos/gallery-snowy-mountain.jpg"><img src="photos/gallery-snowy-mountain-thumb.webp" alt="Snow-covered mountain above an evergreen meadow" loading="lazy" decoding="async"></a>
+        <a class="photo-slot" href="photos/gallery-empire-state.jpg"><img src="photos/gallery-empire-state-thumb.webp" alt="Empire State Building seen from a Manhattan street" loading="lazy" decoding="async"></a>
+        <a class="photo-slot" href="photos/gallery-suspension-bridge.jpg"><img src="photos/gallery-suspension-bridge-thumb.webp" alt="Suspension bridge seen through blurred trees" loading="lazy" decoding="async"></a>
+      </div>
+    </section>
+  </main>
+  <div class="personal-drawings"></div>
+
+  <dialog class="photo-viewer" aria-label="Full-size photo">
+    <img alt="">
+    <form method="dialog"><button type="submit" aria-label="Close photo" autofocus>&times;</button></form>
+  </dialog>
+
+  <script>
+    const gallery = document.querySelector('.photo-slots');
+    const viewer = document.querySelector('.photo-viewer');
+    const fullPhoto = viewer.querySelector('img');
+    gallery.addEventListener('click', (event) => {
+      const photo = event.target.closest('a');
+      if (!photo || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (typeof viewer.showModal !== 'function') return;
+      event.preventDefault();
+      fullPhoto.alt = photo.querySelector('img').alt;
+      fullPhoto.src = photo.href;
+      viewer.showModal();
+    });
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener('close', () => fullPhoto.removeAttribute('src'));
+
+    function playSound(soundFile) {
+      const audio = new Audio(soundFile);
+      audio.volume = 0.5;
+      audio.play().catch(err => console.log('Audio play failed:', err));
+    }
+  </script>
+  <script src="decor.js"></script>
+</body>
+</html>

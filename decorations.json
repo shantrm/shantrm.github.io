@@ -1,0 +1,17 @@
+[
+ {"id":"dmxdur0yrpd3","src":"drawings/ground/grass.png","x":18.96,"y":98.24,"w":63.84,"r":0,"z":10,"m":{"x":30,"w":100,"yb":3.5,"r":0}},
+ {"id":"dmxdurexn5q0","src":"drawings/ground/grass.png","x":74.88,"y":98.85,"w":50.38,"r":-0.62,"z":10,"m":{"x":85,"w":100,"yb":3.3,"r":-0.62}},
+ {"id":"dmxdutuplb81","src":"drawings/city/07.png","x":15.2,"y":86.75,"w":9.65,"r":0,"z":1,"m":{"x":24,"w":19,"yb":19.53,"r":0}},
+ {"id":"dmxduu4qhq0i","src":"drawings/city/02.png","x":6.2,"y":84.72,"w":6.61,"r":0,"z":1,"m":{"x":8,"w":13,"yb":22.13,"r":0}},
+ {"id":"dmxduueeg15m","src":"drawings/city/03.png","x":81.58,"y":88.92,"w":5.39,"r":0,"z":1,"m":{"x":78,"w":11,"yb":18.02,"r":0}},
+ {"id":"dmxduuwngqsl","src":"drawings/city/12.png","x":90.97,"y":82.11,"w":11.68,"r":0,"z":1,"m":{"x":92,"w":20,"yb":23.41,"r":0}},
+ {"id":"dmxduyq1guyk","src":"drawings/desert/05.png","x":8.44,"y":33.66,"w":9.55,"r":0,"z":1,"m":{"x":14,"y":69,"w":15,"r":0}},
+ {"id":"dmxduyy1y9e5","src":"drawings/desert/06.png","x":85.42,"y":38.08,"w":8.5,"r":0,"z":1,"m":{"x":86,"y":71,"w":14,"r":0}},
+ {"id":"dmxdv5d22m0w","src":"drawings/garden/flower-pink.png","x":74.37,"y":93.02,"w":5.56,"r":7.05,"z":1,"m":{"x":66,"w":9,"yb":11.97,"r":7.05}},
+ {"id":"dmxdv5e3k46q","src":"drawings/garden/flower-yellow.png","x":30.97,"y":91.64,"w":5.32,"r":0,"z":1,"m":{"x":45,"w":9,"yb":11.57,"r":0}},
+ {"id":"dmxdv5ecuku6","src":"drawings/garden/flower-red.png","x":26.1,"y":92.12,"w":5.46,"r":0,"z":1,"m":{"x":37,"w":9,"yb":11.05,"r":0}},
+ {"id":"dmxdvuvqwpyh","src":"drawings/garden/butterfly-pink.png","x":38.26,"y":87.4,"w":6.55,"r":0,"z":1,"m":{"x":36,"w":10,"yb":38,"r":0}},
+ {"id":"dmxdvv41wuzc","src":"drawings/garden/butterfly-yellow.png","x":67.44,"y":90.81,"w":5.32,"r":0,"z":1,"m":{"x":68,"w":9,"yb":33,"r":0}},
+ {"id":"dstick09","r":0,"src":"drawings/board/09.png","w":9,"x":44,"y":89.8,"z":1,"m":{"x":56,"w":18,"yb":14.48,"r":0}},
+ {"id":"dmxdym237or1","src":"drawings/city/04.png","x":44.31,"y":12.51,"w":5.09,"r":0,"z":1,"m":{"x":44,"y":11,"w":12,"r":0}}
+]

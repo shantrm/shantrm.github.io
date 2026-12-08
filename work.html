@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shant Manoukian - Work</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Work Experience & Education</h1>
+            <div class="nav-links">
+                <a href="index.html">home</a> |
+                <a href="projects.html">projects</a> |
+                <a href="personal.html">personal</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Work Experience</div>
+
+            <div class="work-item">
+                <div class="work-header">
+                    <span class="job-title">Data Engineering Intern</span>
+                    <span class="date">June 2026 - Aug. 2026</span>
+                </div>
+                <div class="company">Expedia Group • Seattle, WA</div>
+                <ul>
+                    <li>Delivered chain-level forecast-vs-actual, quarter-to-date, and destination super-region views for LuminAI's weekly TravelAds insights, spanning a Python pipeline (Trino/Iceberg, DynamoDB, Airflow) and a React/TypeScript front end</li>
+                    <li>Designed an additive DynamoDB single-table schema using composite keys, enabling config-driven regional fan-out with no schema migration and unchanged existing output; scaled coverage from 6 to 30 insight packs per weekly run</li>
+                    <li>Reoriented a Strands/FastAPI LLM agent into a TravelAds Business Insights assistant grounded on the same DynamoDB metrics the UI renders; added read-only retrieval tools, supervisor routing over A2A JSON-RPC, and an RBAC-gated in-page "Ask AI" chat</li>
+                    <li>Ranked market and hotel-chain drivers by YoY revenue contribution and percent forecast gap rather than raw magnitude, surfacing both top and bottom movers; standardized one forecast metric from source query to UI</li>
+                    <li>Hardened delivery by pinning CI dependencies and eliminating intermittent multi-hour test hangs; built a week-by-week backfill CLI with retry/backoff and a local DynamoDB harness for offline development</li>
+                </ul>
+            </div>
+
+            <div class="work-item">
+                <div class="work-header">
+                    <span class="job-title">Software Engineering Intern</span>
+                    <span class="date">June 2025 - Aug. 2025</span>
+                </div>
+                <div class="company">TalentNeuron • Remote</div>
+                <ul>
+                    <li>Built a modular Python pipeline to assess TalentNeuron's skill extraction algorithm against
+                        ChatGPT across 4,000+ job postings, adding an additional 1000+ new terms to the database to
+                        improve skill extraction</li>
+                    <li>Architected a batch-based OpenAI workflow that partitioned and submitted descriptions via the
+                        Batch API, standardized outputs, and consolidated structured data automatically</li>
+                    <li>Integrated fuzzy string matching and REST API queries to cross-verify skills, applying
+                        Levenshtein distance metrics and autocomplete-based enrichment from internal TN services</li>
+                    <li>Added caching, retry, and exponential backoff mechanisms for efficient processing and fault
+                        resilience across thousands of API interactions</li>
+                    <li>Produced detailed CSV reports and analytical dashboards quantifying exact, fuzzy, and semantic
+                        matches; presented findings and optimization insights to the Executive Team</li>
+                </ul>
+            </div>
+
+            <div class="work-item">
+                <div class="work-header">
+                    <span class="job-title">Web Developer</span>
+                    <span class="date">Feb. 2025 - May 2026</span>
+                </div>
+                <div class="company">The Michigan Daily • Ann Arbor, MI</div>
+                <ul>
+                    <li>Maintain and enhance web applications for The Michigan Daily, including platforms for special
+                        editions and internal newsroom utilities, employing modern web frameworks</li>
+                    <li>Apply React.js, Svelte, SCSS, and Parcel to craft dynamic front-end experiences. Work with React
+                        Native for mobile implementation</li>
+                    <li>Partner with editorial, design, and business divisions to meet technical needs and suggest new
+                        initiatives enhancing The Daily's online presence</li>
+                </ul>
+            </div>
+
+            <div class="work-item">
+                <div class="work-header">
+                    <span class="job-title">App Developer</span>
+                    <span class="date">July 2025 - Aug. 2025</span>
+                </div>
+                <div class="company">KTP • Ann Arbor, MI</div>
+                <ul>
+                    <li>Contributed to the creation of KTP Life, a web app for scheduling coffee chats, tracking brother
+                        points, and managing events used by 100+ members of a professional technology fraternity</li>
+                    <li>Engineered the front end with React.js, styling components via Material UI to deliver a
+                        responsive and intuitive interface</li>
+                    <li>Collaborated with a UX designer in Figma to prototype a "KTP Superlatives" feature</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Education</div>
+
+            <div class="work-item">
+                <div class="work-header">
+                    <span class="job-title">Bachelor of Science in Engineering, Computer Engineering</span>
+                    <span class="date">Aug. 2023 - May 2027</span>
+                </div>
+                <div class="company">University of Michigan • Ann Arbor, MI</div>
+                <ul>
+                    <li>Relevant Coursework: Data Structures and Algorithms, Operating Systems, Computer Networks, Embedded Systems, Computer Organization, Logic Design, Electronic Circuits, Calculus I-III</li>
+                    <li>Professional Involvement: KTP Professional Technology Fraternity, Armenian Students' Cultural Association, Michigan Daily</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

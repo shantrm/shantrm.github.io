@@ -1,0 +1,665 @@
+/* Drawings placed on the home page, plus the ?edit layout mode */
+
+/* the home page is exactly one screen: no scrolling, in either mode */
+html:has(> body.home) {
+  height: 100%;
+  overflow: hidden;
+}
+body.home {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  overflow: clip;      /* not even nudged by drawings hanging off the edge */
+}
+body.home > .name,
+body.home > .home-nav {
+  position: relative;
+  z-index: 2;          /* drawings with layer < 2 sit behind the name */
+}
+
+.decor-layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.personal-drawings {
+  position: relative;
+  z-index: 0;
+  aspect-ratio: 1977 / 182.5;
+}
+
+html:has(> body[data-decor="personal"]) {
+  overflow-y: auto;
+}
+
+body[data-decor="personal"] {
+  overflow: clip;
+}
+
+.personal-drawings > .decor-layer {
+  overflow: visible;
+}
+
+.personal-drawings .decor:has(> img[src$="reef/sand.png"]) {
+  mix-blend-mode: multiply;
+}
+
+.decor[data-kind="fish-school"] img {
+  animation: fish-school-swim calc(18s * var(--speed)) ease-in-out infinite;
+}
+@keyframes fish-school-swim {
+  0%, 100% { translate: var(--swim-left) 0; rotate: -7deg; }
+  25% { translate: var(--swim-right) var(--swim-up); rotate: 0deg; }
+  50% { translate: var(--swim-right) 0; rotate: 7deg; }
+  75% { translate: var(--swim-left) var(--swim-down); rotate: 0deg; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.decor-editing) .decor[data-kind="tropical-fish"] {
+    animation: tropical-crossing calc(39s * var(--speed)) linear var(--tropical-delay) infinite;
+  }
+}
+@keyframes tropical-crossing {
+  0% { left: -12vw; top: var(--tropical-y0); scale: var(--tropical-east) 1; }
+  22% { left: 44vw; top: var(--tropical-y1); scale: var(--tropical-east) 1; }
+  44% { left: 112vw; top: var(--tropical-y2); scale: var(--tropical-east) 1; }
+  50% { left: 112vw; top: var(--tropical-y3); scale: var(--tropical-west) 1; }
+  72% { left: 53vw; top: var(--tropical-y4); scale: var(--tropical-west) 1; }
+  94% { left: -12vw; top: var(--tropical-y5); scale: var(--tropical-west) 1; }
+  100% { left: -12vw; top: var(--tropical-y0); scale: var(--tropical-east) 1; }
+}
+
+.decor[data-kind="reef-wave"] img {
+  animation: reef-wave-bob calc(3s * var(--speed)) ease-in-out infinite alternate;
+}
+@keyframes reef-wave-bob {
+  from { translate: 0 3px; rotate: -2deg; }
+  to { translate: 0 -5px; rotate: 2deg; }
+}
+
+.decor[data-kind="seaweed"] img {
+  transform-origin: 50% 100%;
+  animation: seaweed-sway calc(4.5s * var(--speed)) ease-in-out infinite alternate;
+}
+@keyframes seaweed-sway {
+  from { rotate: -5deg; }
+  to { rotate: 5deg; }
+}
+
+.decor[data-kind="jellyfish"] img {
+  animation: jellyfish-bob calc(6s * var(--speed)) ease-in-out infinite;
+}
+@keyframes jellyfish-bob {
+  0%, 100% { translate: -6px 3px; scale: 1 0.96; }
+  30% { translate: 2px -13px; scale: 0.96 1.04; }
+  65% { translate: 7px -3px; scale: 1.04 0.97; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.decor-editing) .decor[data-kind="crab"] {
+    animation: crab-scuttle 27s linear infinite;
+  }
+  .decor[data-kind="crab"] img {
+    translate: 0 calc(var(--crab-hop, 0px) * var(--crab-bounce));
+    animation: crab-bounce 420ms ease-in-out infinite;
+  }
+}
+@property --crab-bounce {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes crab-bounce {
+  0%, 100% { --crab-bounce: 0; }
+  45% { --crab-bounce: -1; }
+}
+@keyframes crab-scuttle {
+  0%, 8%, 100% { translate: var(--crab-start) 0; --crab-hop: 0px; }
+  8.02%, 99.98% { translate: var(--crab-start) 0; --crab-hop: 4px; }
+  19.98%, 28.02%, 82.98%, 90.02% { translate: var(--crab-star-x) var(--crab-star-y); --crab-hop: 4px; }
+  20%, 28%, 83%, 90% { translate: var(--crab-star-x) var(--crab-star-y); --crab-hop: 0px; }
+  49.98%, 61.02% { translate: var(--crab-coral-x) var(--crab-coral-y); --crab-hop: 4px; }
+  50%, 61% { translate: var(--crab-coral-x) var(--crab-coral-y); --crab-hop: 0px; }
+}
+
+/* wrapper holds position/size/rotation; the inner img is free for animation */
+.decor {
+  position: absolute;
+  transform-origin: center;
+}
+.decor img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ---------- edit mode ---------- */
+body.decor-editing > .name,
+body.decor-editing > .home-nav { pointer-events: none; }
+body.decor-editing .decor-layer { pointer-events: auto; }
+body.decor-editing .decor { cursor: grab; }
+body.decor-editing .decor:active { cursor: grabbing; }
+body.decor-editing .decor:hover { outline: 2px dashed rgba(63, 115, 216, 0.45); outline-offset: 4px; }
+.decor.selected { outline: 2px solid #3f73d8 !important; outline-offset: 4px; }
+
+.decor .handle {
+  display: none;
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #3f73d8;
+}
+.decor.selected .handle { display: block; }
+.decor .handle.resize { right: -12px; bottom: -12px; cursor: nwse-resize; }
+.decor.flipped .handle.resize { right: auto; left: -12px; }
+.decor.flipped .hi-text { scale: -1 1; }
+.decor .handle.rotate { left: 50%; top: -34px; margin-left: -8px; cursor: grab; }
+.decor .handle.rotate::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 14px;
+  width: 2px;
+  height: 18px;
+  background: #3f73d8;
+}
+
+.decor-tray {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  width: min(280px, calc(100vw - 24px));
+  height: min(640px, calc(100dvh - 24px));
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 12px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.18);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #222;
+}
+.decor-tray.collapsed { height: auto; }
+.decor-tray.collapsed > :not(header),
+.decor-tray.collapsed .set { display: none; }
+.decor-tray header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+}
+.decor-tray header strong {
+  flex: 1;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.decor-tray header strong:active { cursor: grabbing; }
+.decor-tray button,
+.decor-tray select {
+  font: inherit;
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+.decor-tray button:hover { background: #f2f5fc; }
+.decor-tray .controls { padding: 10px 12px; display: grid; gap: 8px; border-bottom: 1px solid #eee; }
+.decor-tray .controls .row { display: flex; gap: 6px; flex-wrap: wrap; }
+.decor-tray .status { color: #3f73d8; min-height: 18px; }
+.decor-tray .thumbs {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  align-content: start;
+}
+.decor-tray .thumbs img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #f6f6f6;
+  border-radius: 6px;
+  padding: 4px;
+  cursor: grab;
+}
+.decor-tray .thumbs img:hover { background: #e8eefb; }
+.decor-tray .help { padding: 10px 12px; border-top: 1px solid #eee; color: #666; font-size: 12px; }
+.decor-tray kbd {
+  font: 11px ui-monospace, Menlo, monospace;
+  background: #eee;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+
+/* ---------- Sky: clouds drifting and a plane passing (left -> right) ----------
+   The sky is the strip above the name. decor.js measures where the letters
+   start and sets --sky-h, so clouds and the plane never touch the name. */
+.sky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--sky-h, 28vh);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.sky img {
+  position: absolute;
+  left: 0;
+  width: auto;
+  will-change: translate;
+}
+.sky .flip { scale: -1 1; }  /* mirrored copy for variety */
+
+.cloud {
+  translate: var(--cloud-x, -25vw) 0;
+}
+.cloud.drifting {
+  animation: drift linear infinite;
+}
+
+/* sun: placed by hand in the layout tool (centre 98.55vw / 3.26vh, 40.3vw
+   wide), turning slowly. Comes before the sky so clouds drift in front. */
+.sun {
+  position: fixed;
+  left: 98.55vw;
+  top: 3.26vh;
+  width: 40.3vw;
+  height: auto;
+  translate: -50% -50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: spin 60s linear infinite;
+}
+@keyframes spin {
+  to { rotate: 360deg; }
+}
+
+.home-moon {
+  position: fixed;
+  left: 91vw;
+  top: 15vh;
+  width: clamp(96px, 20vw, 270px);
+  height: auto;
+  translate: -50% -50%;
+  transform: translate(30vw, 24vh);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-paper-theme="dark"] .sun {
+  transform: translate(52vw, 32vh);
+  opacity: 0;
+}
+
+[data-paper-theme="dark"] .home-moon {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper-theme-transition :is(.sun, .home-moon) {
+    transition: transform 850ms ease-in-out, opacity 650ms ease;
+  }
+}
+
+@keyframes drift {
+  from { translate: -25vw 0; }
+  to   { translate: 110vw 0; }
+}
+
+/* the plane climbs across in ~5s, then stays off-screen until the next pass */
+.plane {
+  top: 66%;
+  height: 20%;
+  animation: fly 16s linear infinite;
+  animation-delay: 2s;
+  translate: -20vw 0;
+}
+@keyframes fly {
+  0%   { translate: -20vw 0; }
+  32%  { translate: 110vw -280%; }
+  100% { translate: 110vw -280%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud.drifting, .plane, .sun { animation: none; }
+  .plane { display: none; }
+}
+
+/* ---------- Placed drawings: animations by kind ----------
+   Each uses separate translate / rotate / scale properties so two motions
+   can run together. --speed and the delays vary per drawing (decor.js). */
+.decor { --speed: 1; }
+
+/* hot air balloons: drift gently up and down with a little tilt */
+.decor[data-kind="balloon"] img {
+  animation:
+    balloon-float calc(6s * var(--speed)) ease-in-out infinite alternate,
+    balloon-tilt calc(4.6s * var(--speed)) ease-in-out infinite alternate;
+}
+@keyframes balloon-float {
+  from { translate: 0 -2vh; }
+  to   { translate: 0 2vh; }
+}
+@keyframes balloon-tilt {
+  from { rotate: -2.5deg; }
+  to   { rotate: 2.5deg; }
+}
+
+/* flowers: sway from the base of the stem, like a breeze */
+.decor[data-kind="flower"] img {
+  transform-origin: 50% 100%;
+  animation: flower-sway calc(3.4s * var(--speed)) ease-in-out infinite alternate;
+}
+@keyframes flower-sway {
+  from { rotate: -5deg; }
+  to   { rotate: 5deg; }
+}
+
+/* butterflies: wander in a lazy loop while their wings flap */
+.decor[data-kind="butterfly"] img {
+  animation:
+    butterfly-wander calc(11s * var(--speed)) ease-in-out infinite,
+    butterfly-flap 0.24s ease-in-out infinite alternate;
+}
+@keyframes butterfly-wander {
+  0%   { translate: 0 0;          rotate: -6deg; }
+  20%  { translate: 3vw -5vh;     rotate: 8deg; }
+  40%  { translate: 6vw -2vh;     rotate: 14deg; }
+  60%  { translate: 4vw 2vh;      rotate: -4deg; }
+  80%  { translate: -1vw -3vh;    rotate: -12deg; }
+  100% { translate: 0 0;          rotate: -6deg; }
+}
+@keyframes butterfly-flap {
+  from { scale: 1 1; }
+  to   { scale: 0.55 1; }
+}
+
+/* hold still while arranging, and for visitors who turn off motion */
+body.decor-editing .decor img { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .decor img { animation: none !important; }
+}
+
+/* walking stick figure (board/09): strolls back and forth along the grass,
+   bobbing with each step. Click him and he stops, waves and says hi. */
+.decor[data-kind="stick"] {
+  --walk: 22vw;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.decor[data-kind="stick"] .walker {
+  position: relative;
+  animation: stick-walk calc(26s * var(--speed)) linear infinite;
+}
+.decor[data-kind="stick"] img {
+  transform-origin: 50% 100%;
+  animation-name: stick-turn, stick-step;
+  animation-duration: calc(26s * var(--speed)), 0.5s;
+  animation-timing-function: steps(1, end), steps(1, end);
+  animation-iteration-count: infinite, infinite;
+}
+@keyframes stick-walk {
+  0% { translate: calc(var(--walk) * 0.00) 0; }
+  5% { translate: calc(var(--walk) * 0.10) 0; }
+  10% { translate: calc(var(--walk) * 0.20) 0; }
+  15% { translate: calc(var(--walk) * 0.30) 0; }
+  20% { translate: calc(var(--walk) * 0.40) 0; }
+  25% { translate: calc(var(--walk) * 0.50) 0; }
+  30% { translate: calc(var(--walk) * 0.60) 0; }
+  35% { translate: calc(var(--walk) * 0.70) 0; }
+  40% { translate: calc(var(--walk) * 0.80) 0; }
+  45% { translate: calc(var(--walk) * 0.90) 0; }
+  50% { translate: calc(var(--walk) * 1.00) 0; }
+  55% { translate: calc(var(--walk) * 0.90) 0; }
+  60% { translate: calc(var(--walk) * 0.80) 0; }
+  65% { translate: calc(var(--walk) * 0.70) 0; }
+  70% { translate: calc(var(--walk) * 0.60) 0; }
+  75% { translate: calc(var(--walk) * 0.50) 0; }
+  80% { translate: calc(var(--walk) * 0.40) 0; }
+  85% { translate: calc(var(--walk) * 0.30) 0; }
+  90% { translate: calc(var(--walk) * 0.20) 0; }
+  95% { translate: calc(var(--walk) * 0.10) 0; }
+  100% { translate: calc(var(--walk) * 0.00) 0; }
+}
+/* face the way he's walking */
+@keyframes stick-turn {
+  0%   { scale: 1 1; }
+  50%  { scale: -1 1; }
+}
+/* one step = a little bob and lean */
+@keyframes stick-step {
+  0%   { rotate: -3deg; translate: 0 0; }
+  50%  { rotate: 3deg;  translate: 0 -0.6vh; }
+}
+
+/* click: he stops, waves and says "hi!", then walks on */
+.decor.greeting .walker { animation-play-state: paused; }
+.decor.greeting img {
+  animation-name: stick-turn, stick-wave;
+  animation-duration: calc(26s * var(--speed)), 0.3s;
+  animation-timing-function: steps(1, end), ease-in-out;
+  animation-direction: normal, alternate;
+  animation-play-state: paused, running;
+}
+@keyframes stick-wave {
+  from { rotate: -8deg; }
+  to   { rotate: 10deg; }
+}
+.hi-text {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  translate: -50% 0;
+  margin-bottom: 2px;
+  font-family: "EraserDust", "Comic Sans MS", cursive;
+  font-size: clamp(18px, 1.8vw, 30px);
+  color: var(--crayon-red, #d8434b);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.decor.greeting .hi-text { opacity: 1; }
+
+body.decor-editing .walker { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .decor .walker { animation: none !important; }
+}
+
+/* Superman: rests off-screen and swoops across about once every 50s */
+.decor[data-kind="superman"] img {
+  animation: superman-fly 50s linear infinite;
+  translate: var(--from) 0;
+}
+@keyframes superman-fly {
+  0%   { translate: var(--from) 3vh; }
+  7%   { translate: var(--to) -5vh; }
+  100% { translate: var(--to) -5vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .decor[data-kind="superman"] img { translate: 0 0; }
+}
+
+/* The asteroid turns around and resets its height while off the page. */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.decor-editing) .decor[data-kind="asteroid"] {
+    animation: asteroid-flyby 48s linear 5s infinite backwards;
+  }
+  body:not(.decor-editing) .decor[data-kind="space-crossing"] {
+    animation: space-crossing 12s linear infinite;
+  }
+}
+@keyframes asteroid-flyby {
+  0% { left: 115%; translate: 0 -14vh; scale: 1 1; }
+  8%, 48% { left: -15%; translate: 0 14vh; scale: 1 1; }
+  50% { left: -15%; translate: 0 -14vh; scale: -1 1; }
+  58%, 98% { left: 115%; translate: 0 14vh; scale: -1 1; }
+  100% { left: 115%; translate: 0 -14vh; scale: 1 1; }
+}
+
+@keyframes space-crossing {
+  from { left: 0; translate: -50% 0; }
+  to { left: 100%; translate: 50% 0; }
+}
+
+.decor[data-kind="star"] img {
+  animation: star-drift calc(5s * var(--speed)) ease-in-out infinite alternate;
+}
+.decor-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+@keyframes star-drift {
+  from { translate: -2px 2px; }
+  to { translate: 2px -2px; }
+}
+
+.decor[data-kind="planet"] img {
+  animation: planet-drift calc(8s * var(--speed)) ease-in-out infinite alternate;
+}
+@keyframes planet-drift {
+  from { translate: 0 -6px; rotate: -4deg; }
+  to { translate: 0 6px; rotate: 4deg; }
+}
+
+.decor[data-kind="horizon"] img {
+  animation: horizon-shimmer calc(10s * var(--speed)) ease-in-out infinite alternate;
+}
+@keyframes horizon-shimmer {
+  from { filter: brightness(0.95); }
+  to { filter: brightness(1.12); }
+}
+
+.decor[data-kind="space-rock"] img {
+  animation: space-rock-orbit calc(15s * var(--speed)) linear infinite;
+}
+@keyframes space-rock-orbit {
+  from { transform: rotate(0turn) translateX(10px); }
+  to { transform: rotate(1turn) translateX(10px); }
+}
+
+.decor[data-kind="ufo"] img {
+  animation: ufo-hover calc(5s * var(--speed)) ease-in-out infinite;
+}
+@keyframes ufo-hover {
+  0%, 100% { translate: -8px 0; rotate: -4deg; }
+  50% { translate: 8px -14px; rotate: 4deg; }
+}
+
+.decor[data-kind="rocket"] img {
+  animation: rocket-lift calc(8s * var(--speed)) ease-in-out infinite;
+}
+@keyframes rocket-lift {
+  0%, 35%, 100% { translate: 0 0; }
+  58% { translate: 4px -26px; }
+}
+
+.decor[data-kind="bird"] img {
+  --bird-drop: 4px;
+  --bird-lift: -5px;
+  animation: bird-flap calc(0.8s * var(--speed)) ease-in-out infinite;
+}
+.decor[data-kind="bird"] img[src$="jungle/08.png"] {
+  --bird-drop: 3px;
+  --bird-lift: -3px;
+}
+.decor[data-kind="bird"] img[src$="jungle/09.png"] {
+  --bird-drop: 4px;
+  --bird-lift: -6px;
+}
+.decor[data-kind="bird"] img[src$="jungle/10.png"] {
+  --bird-drop: 5px;
+  --bird-lift: -9px;
+}
+@keyframes bird-flap {
+  0%, 100% { translate: 0 var(--bird-drop); scale: 1 0.84; }
+  42% { translate: 0 var(--bird-lift); scale: 1 1.08; }
+}
+
+.decor[data-kind="water"] img {
+  animation: water-swell 4s ease-in-out infinite alternate;
+}
+@keyframes water-swell {
+  from { translate: 0 2px; }
+  to { translate: 0 -4px; }
+}
+
+.decor[data-kind="ship"] img {
+  animation: ship-rock calc(4s * var(--speed)) ease-in-out infinite alternate;
+}
+@keyframes ship-rock {
+  from { translate: -3px 2px; rotate: -3deg; }
+  to { translate: 3px -6px; rotate: 3deg; }
+}
+
+.decor[data-kind="island"] img {
+  animation: island-light calc(6s * var(--speed)) ease-in-out infinite alternate;
+}
+@keyframes island-light {
+  from { filter: brightness(0.98); }
+  to { filter: brightness(1.12); }
+}
+
+/* ---------- Phones (portrait screens) ---------- */
+@media (max-aspect-ratio: 1/1) {
+  /* name fits the width: 9 letters across "MANOUKIAN" */
+  .word img {
+    height: 9.4vw;
+    margin: 0 -0.25vw;
+  }
+  .name {
+    gap: 2.5vw;
+    padding: 4vw 2vw;
+  }
+  .home-nav {
+    font-size: clamp(18px, 5.6vw, 28px);
+    gap: 1vw 5.5vw;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1vw;
+  }
+  /* clouds and plane sized by width, not by the (tall) sky strip */
+  .sky .cloud { max-height: 22vw; }
+  .plane { max-height: 9vw; }
+  .sun { width: 52vw; }
+  .home-moon { width: 31vw; }
+}
+
+/* ---------- Scrolling pages (work, projects) with drawings ---------- */
+body[data-decor]:not(.home) { position: relative; }
+body[data-decor]:not(.home) .sheet { position: relative; z-index: 2; }  /* text above drawings by default */
+body[data-decor="personal"] .sheet { z-index: 100; }
+body.decor-editing:not(.home) .sheet { pointer-events: none; }
+body[data-decor="personal"]:not(.decor-editing) .sheet { pointer-events: none; }
+body[data-decor="personal"]:not(.decor-editing) .sheet :is(a, button, [onclick], h1, h2, h3, li, p) {
+  pointer-events: auto;
+}
+
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  body[data-decor]:not(.home, .decor-editing) :is(.decor-layer, .personal-drawings) {
+    display: none;
+  }
+}
